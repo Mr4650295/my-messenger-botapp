@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FB Bot Setup Panel</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f4f4f9;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        input,
+        button {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            background-color: #0084ff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        .keyword-box {
+            border: 1px solid #ddd;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            background: #fafafa;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Facebook Messenger Bot Setup</h2>
+        <form action="/save-config" method="POST">
+            <label>Facebook Page ID:</label>
+            <input type="text" name="pageId" placeholder="Enter Page ID" required>
+
+            <label>Page Access Token:</label>
+            <input type="text" name="accessToken" placeholder="Enter Page Access Token" required>
+
+            <h3>Keyword Rules</h3>
+            <div id="keywords-container">
+                <div class="keyword-box">
+                    <input type="text" name="triggers[]" placeholder="Keyword (e.g. Hi)" required>
+                    <input type="text" name="replyTexts[]" placeholder="Reply Text" required>
+                    <input type="text" name="replyImages[]" placeholder="Image URL (Optional)">
+                </div>
+            </div>
+
+            <button type="button" onclick="addKeywordField()" style="background:#28a745;">+ Add More Keywords</button>
+            <br><br>
+            <button type="submit">Save Settings</button>
+        </form>
+    </div>
+
+    <script>
+        function addKeywordField() {
+            const div = document.createElement('div');
+            div.className = 'keyword-box';
+            div.innerHTML = `
+                <input type="text" name="triggers[]" placeholder="Keyword (e.g. Hi)" required>
+                <input type="text" name="replyTexts[]" placeholder="Reply Text" required>
+                <input type="text" name="replyImages[]" placeholder="Image URL (Optional)">
+            `;
+            document.getElementById('keywords-container').appendChild(div);
+        }
+    </script>
+</body>
+
+</html>
